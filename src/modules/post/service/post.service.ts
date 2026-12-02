@@ -1,10 +1,15 @@
-import { postRepository } from '../repository/post.repository.js';
 import type { CreatePostDto } from '../dto/dto.js';
+import { injectable } from 'tsyringe';
+import {TOKENS} from '../../../lib/di/tokens.js';
+import { inject } from 'tsyringe';
+import { PostRepository } from '../repository/post.repository.js';
 
-class PostService {
+@injectable()
+export class PostService {
 
-    private postRepository = postRepository;
+     constructor( @inject(TOKENS.PostRepository) private readonly postRepository: PostRepository) {
 
+     }
 createPost = async (data: CreatePostDto) => {
     return this.postRepository.create(data);
 };
@@ -54,4 +59,5 @@ deletePost = async (postId: string, userId: string) => {
 };
 }
 
-export const postService = new PostService();
+
+

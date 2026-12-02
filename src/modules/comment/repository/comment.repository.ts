@@ -1,8 +1,11 @@
 import { AbstractRepository } from '../../../lib/database/abstract.repository.js';
 import type { IComment } from '../../comment/model/model.js';
 import { Comment } from '../../comment/model/model.js';
+import { injectable } from 'tsyringe';
 
-class CommentRepository extends AbstractRepository<IComment> {
+
+@injectable()
+export class CommentRepository extends AbstractRepository<IComment> {
 
     constructor() {
         super(Comment);
@@ -17,4 +20,3 @@ class CommentRepository extends AbstractRepository<IComment> {
     }
 }
 
-export const commentRepository = new CommentRepository();

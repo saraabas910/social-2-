@@ -1,11 +1,14 @@
 import { Router } from "express";
-import AuthController from "./controller/auth.controller.js";
-
+import { container } from "tsyringe";
+import { TOKENS } from "../../lib/di/tokens.js";
+import { AuthController } from "./controller/auth.controller.js";
 const authRouter = Router();
 
-authRouter.post('/register', AuthController.register);
-authRouter.post('/verify-account', AuthController.verifyAccount);
-authRouter.post('/login', AuthController.login);
-authRouter.post('/resend-otp', AuthController.resendOTP);
-authRouter.post('/change-password', AuthController.changePassword);
+const authController = container.resolve<AuthController>(TOKENS.authController);
+
+authRouter.post('/register', authController.register);
+authRouter.post('/verify-account', authController.verifyAccount);
+authRouter.post('/login', authController.login);
+authRouter.post('/resend-otp', authController.resendOTP);
+authRouter.post('/change-password', authController.changePassword);
 export default authRouter;

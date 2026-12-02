@@ -1,12 +1,21 @@
-import { commentRepository } from '../repository/comment.repository.js';
+import { CommentRepository } from '../repository/comment.repository.js';
 import type { CreateCommentDto } from '../dto/dto.js';
-import { postRepository } from '../../post/repository/post.repository.js';
+import { PostRepository } from '../../post/repository/post.repository.js';
 import { Types } from 'mongoose';
-class CommentService {
-    private commentRepository = commentRepository;
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../../../lib/di/tokens.js';
 
-createComment = async (data: CreateCommentDto) => {
-    const post = await postRepository.findPostById(data.postId.toString());
+@injectable()
+export class CommentService {
+  
+
+    constructor(@inject(TOKENS.CommentRepository) private readonly commentRepository: CommentRepository,
+          @inject(TOKENS.PostRepository) private readonly postRepository: PostRepository) {}
+        
+    
+
+    createComment = async (data: CreateCommentDto) => {
+    const post = await this.postRepository.findPostById(data.postId.toString());
 
     if (!post) {
         throw new Error('Post not found');
@@ -23,7 +32,7 @@ createComment = async (data: CreateCommentDto) => {
     });
 };
 getPostComments = async (postId: string) => {
-    const post = await postRepository.findPostById(postId);
+    const post = await this.postRepository.findPostById(postId);
 
     if (!post) {
         throw new Error('Post not found');
@@ -65,7 +74,7 @@ deleteComment = async (commentId: string, userId: string) => {
         throw new Error('Comment not found');
     }
 
-    const post = await postRepository.findPostById(comment.postId.toString());
+    const post = await this.postRepository.findPostById(comment.postId.toString());
 
     if (!post) {
         throw new Error('Post not found');
@@ -79,9 +88,8 @@ deleteComment = async (commentId: string, userId: string) => {
     return this.commentRepository.delete({ _id: commentId });
 };
 
-
-
-
 }
 
-export const commentService = new CommentService();
+
+
+

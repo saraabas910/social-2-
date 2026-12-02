@@ -11,11 +11,24 @@ import jwt, { JwtPayload } from 'jsonwebtoken';
 import { env } from '../../../lib/config/env.js'
 import { IUser, Provider } from '../../../lib/database/user.model.js';
 
+import { inject, injectable} from 'tsyringe';
+import {TOKENS} from '../../../lib/di/tokens.js';
+import type { IMailjetConfig } from '../../../pkg/email/mailjet.js';
+import type IcacheProvider from '../../../pkg/cache/cache.interface.js';
+
+@injectable()
 export class AuthService {
-  private readonly userRepository:UserRepository = userRepository;
-  private readonly mailProvider = mailjetProvider;
-  private readonly cacheProvider = cacheProvider;
+
+ constructor(@inject(TOKENS.UserRepository) private readonly userRepository:UserRepository,
+    @inject(TOKENS.mailjetProvider) private readonly mailProvider: IMailjetConfig,
+    @inject(TOKENS.cacheProvider) private readonly cacheProvider: IcacheProvider
+) {}
+
+
 private readonly sendOtpKey = 'auth:otp:';
+
+
+
  register = async (RegisterDto: registerDto) => {
     const user = await this.userRepository.findByEmail(RegisterDto.email);
 
@@ -75,6 +88,8 @@ private readonly sendOtpKey = 'auth:otp:';
 
 }
 
+
+
 login = async (logInDto: loginDto) => {
 
     const user = await this.userRepository.findByEmail(logInDto.email);
@@ -115,6 +130,9 @@ login = async (logInDto: loginDto) => {
     };
 };
 
+
+
+
 async resendOTP(sendOtpDto: SendOtpDto) {
     const user = await this.userRepository.findByEmail(sendOtpDto.email);
 
@@ -136,6 +154,10 @@ async resendOTP(sendOtpDto: SendOtpDto) {
         `<p>Your OTP is: ${code}</p>`
     );
 }
+
+
+
+
 async changePassword(email: string, newPassword: string, code: string) {
 
     const user = await this.userRepository.findByEmail(email);
@@ -239,7 +261,7 @@ async refreshTokenFn(token: string) {
 }
 
 
-export default new AuthService();
+
 
 
 

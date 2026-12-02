@@ -1,7 +1,10 @@
 import { Router } from 'express';
-import { postController } from './controller/post.controller.js';
 import { guard } from '../../lib/auth/guard.js';
+import container  from '../../lib/di/container.js';
+import { PostController } from './controller/post.controller.js';
 
+
+const postController = container.resolve<PostController>(PostController);
 const router = Router();
 
 router.post('/', guard, postController.createPost);

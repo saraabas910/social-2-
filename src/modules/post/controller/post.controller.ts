@@ -1,14 +1,17 @@
 import type { Request, Response, NextFunction } from 'express';
-import { postService } from '../service/post.service.js';
-
-class PostController {
-
+import { injectable } from 'tsyringe';
+import {TOKENS} from '../../../lib/di/tokens.js';
+import { inject } from 'tsyringe';
+import { PostService } from '../service/post.service.js';
+@injectable()
+export class PostController {
+        constructor(@inject(TOKENS.PostService) private readonly postService: PostService) {}
     createPost = async (req: Request, res: Response, next: NextFunction) => {
         try {
              const content= req.body.content
                 const userId= req.user?.id
 
-               const post = await postService.createPost({
+               const post = await this.postService.createPost({
                 content,
                 userId
             });
@@ -28,7 +31,7 @@ class PostController {
 
   getAllPosts = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const posts = await postService.getAllPosts(req.user?.id);
+        const posts = await this.postService.getAllPosts(req.user?.id);
 
         return res.status(200).json({
             message: 'Posts fetched successfully',
@@ -54,7 +57,7 @@ getSinglePost = async (req: Request, res: Response, next: NextFunction) => {
             throw new Error('Invalid Post ID');
         }
 
-        const post = await postService.getSinglePost(postId  );
+        const post = await this.postService.getSinglePost(postId  );
 
         return res.status(200).json({
             message: 'Post fetched successfully',
@@ -76,7 +79,7 @@ updatePost = async (req: Request, res: Response, next: NextFunction) => {
             throw new Error('Invalid Post ID');
         }
 
-        const post = await postService.updatePost(
+        const post = await this.postService.updatePost(
             postId,
             req.user?.id,
             req.body.content
@@ -100,7 +103,7 @@ deletePost = async (req: Request, res: Response, next: NextFunction) => {
             throw new Error('Invalid Post ID');
         }
 
-        const post = await postService.deletePost(
+        const post = await this.postService.deletePost(
             postId,
             req.user?.id
         );
@@ -118,4 +121,3 @@ deletePost = async (req: Request, res: Response, next: NextFunction) => {
 
 }
 
-export const postController = new PostController();

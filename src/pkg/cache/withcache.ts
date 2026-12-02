@@ -1,5 +1,9 @@
 import type { Request, Response, NextFunction } from 'express';
-import {cacheProvider} from '../../lib/cache/init.js'
+import { TOKENS } from '../../lib/di/tokens.js';
+import container from '../../lib/di/container.js';
+ import IcacheProvider from './cache.interface.js';
+const cacheProvider = container.resolve<IcacheProvider>(TOKENS.cacheProvider);
+
 
 async function withCache(ttl =3600){
 

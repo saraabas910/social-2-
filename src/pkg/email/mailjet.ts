@@ -6,6 +6,7 @@ export interface IMailjetConfig {
   apiSecret: string;
   fromEmail: string;
   fromName: string;
+  sendEmail: (email: string, subject: string, html: string) => Promise<any>;
 }
 
 export class MailjetProvider {

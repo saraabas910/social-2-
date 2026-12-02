@@ -1,10 +1,15 @@
 import type { Request, Response, NextFunction } from 'express';
-import authService,{AuthService} from "../service/auth.service.js"
+import {AuthService} from "../service/auth.service.js"
 import { loginDto, SendOtpDto, VerifyAccount } from '../dto/dto.js';
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../../../lib/di/tokens.js';
 
 
-class AuthController {
-    private authService: AuthService = authService;
+@injectable()
+export class AuthController {
+
+    constructor(@inject(TOKENS.authService) private readonly authService: AuthService) {}
+  
 
     register = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -87,5 +92,5 @@ changePassword = async (req: Request, res: Response, next: NextFunction) => {
 
 }
 
-export default new AuthController();
+
 

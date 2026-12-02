@@ -1,8 +1,12 @@
 import { Router } from 'express';
-import { commentController } from './controller/comment.controller.js';
-import { guard } from '../../lib/auth/guard.js';
+
+import { guard } from '../../lib/auth/guard.js'
+import container  from '../../lib/di/container.js';
+import { CommentController } from './controller/comment.controller.js';
 
 const router = Router();
+
+const commentController = container.resolve<CommentController>(CommentController);
 
 router.post('/:postId', guard, commentController.createComment);
 router.get('/post/:postId', guard, commentController.getPostComments);

@@ -1,9 +1,10 @@
 import {AbstractRepository} from "../../../lib/database/abstract.repository.js";
 import type { IPost } from "../model/post.model.js";
 import { Post } from "../model/post.model.js";
+import { injectable } from 'tsyringe';
 
-
-class PostRepository extends AbstractRepository<IPost> {
+@injectable()
+export class PostRepository extends AbstractRepository<IPost> {
     
        constructor(){
           super(Post);
@@ -17,4 +18,3 @@ class PostRepository extends AbstractRepository<IPost> {
     }
 }
 
-export const postRepository = new PostRepository();

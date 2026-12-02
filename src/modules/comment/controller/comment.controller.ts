@@ -1,9 +1,15 @@
 
 import type { Request, Response, NextFunction } from 'express';
-import { commentService } from '../service/comment.service.js';
+import { CommentService } from '../service/comment.service.js';
+import { inject, injectable } from 'tsyringe';
+import { TOKENS } from '../../../lib/di/tokens.js';
 
-class CommentController {
-    private commentService = commentService;
+
+@injectable()
+export class CommentController {
+
+    constructor(@inject(TOKENS.CommentService) private readonly commentService: CommentService) {}
+  
 
     createComment = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -112,5 +118,3 @@ class CommentController {
         }
     };
 }
-
-export const commentController = new CommentController();

@@ -1,3 +1,4 @@
+import "reflect-metadata";
 import express from 'express';
 import './lib/database/connection.js';
 import userRoutes from '../src/modules/user/route.js';
